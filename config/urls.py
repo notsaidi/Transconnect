@@ -3,6 +3,20 @@ from django.urls import path, include
 from config.admin_views import health_check_view
 from django.contrib.auth import views as auth_views
 from django.views.generic import TemplateView
+from rest_framework.routers import DefaultRouter
+from rest_framework.authtoken.views import obtain_auth_token
+from ExpeditionsApp.api_views import ExpeditionsViewSet
+from VehiculesApp.api_views import VehiculeViewSet
+from OffresApp.api_views import OffreViewSet
+from EntreprisesApp.api_views import EntrepriseViewSet, UtilisateurViewSet
+
+router = DefaultRouter()
+router.register(r'Expeditions', ExpeditionsViewSet, basename='expeditions-api')
+router.register(r'Vehicules', VehiculeViewSet, basename='vehicules-api')
+router.register(r'Offres', OffreViewSet, basename='offres-api')
+router.register(r'Entreprises', EntrepriseViewSet, basename='entreprises-api')
+router.register(r'Utilisateurs', UtilisateurViewSet, basename='utilisateurs-api')
+
 
 # 1. Image de marque et branding de l'espace admin (Section II & Bloc 5)
 admin.site.site_header = "TransConnect Administration"
@@ -32,4 +46,7 @@ urlpatterns = [
     path('Entreprise/', include('EntreprisesApp.urls')),
     path('login/', auth_views.LoginView.as_view(template_name='Entreprises/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('api/', include(router.urls)),
+    path('api-auth/', include('rest_framework.urls')),
+    path('api/auth/token/', obtain_auth_token),
 ]
